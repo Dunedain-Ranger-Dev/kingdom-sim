@@ -9,8 +9,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          path: kingdom-sim
           fetch-depth: 0
           fetch-tags: true
+
+      # Our other mods, next to this one as in development: the build includes Dungeon Delving (settings.gradle),
+      # which includes Professions and Skills and Deep Mines.
+      - name: Checkout Dungeon Delving
+        uses: actions/checkout@v4
+        with:
+          repository: Dunedain-Ranger-Dev/dungeon-delving
+          path: dungeon-delving
+
+      - name: Checkout Professions and Skills
+        uses: actions/checkout@v4
+        with:
+          repository: Dunedain-Ranger-Dev/professions-and-skills
+          path: professions-and-skills
+
+      - name: Checkout Deep Mines
+        uses: actions/checkout@v4
+        with:
+          repository: Dunedain-Ranger-Dev/deep-mines
+          path: deep-mines
 
       - name: Setup JDK 21
         uses: actions/setup-java@v4
@@ -22,6 +43,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
+        working-directory: kingdom-sim
         run: ./gradlew build
       - name: Run game tests
+        working-directory: kingdom-sim
         run: ./gradlew runGameTestServer
